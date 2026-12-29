@@ -1,0 +1,269 @@
+/* Barvy: korálová dáseň, vínová ústa, bílý zub, modrá polymerační lampa. V noci se jen zhasne. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffb3a7, #3a0a1d);
+  --ink: light-dark(#4a0d24, #ffe3dd);
+  --panel: light-dark(#fffdf8, #4d1329);
+  --soft: light-dark(#ffe1db, #641c38);
+  --line: light-dark(#e9b5ab, #8a3a56);
+  --blue: light-dark(#2b50ff, #4464ff);
+  --cara: light-dark(#2b50ff, #8ea2ff);
+  --draha: light-dark(#fffdf8, #8a3a56);
+  --odkaz: light-dark(#1c38c4, #b9c6ff);
+  --kaz: light-dark(#7a2e08, #ffc48a);
+  --kazbg: light-dark(#ffd9b8, #5d2a10);
+  --tlac: light-dark(#4a0d24, #ffe3dd);
+  --natlac: light-dark(#fffdf8, #3a0a1d);
+  --nadpis: Gabarito, "Trebuchet MS", sans-serif;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Figtree, "Segoe UI", sans-serif; overflow-x: clip }
+h1, h2, h3 { font-family: var(--nadpis); line-height: 1.08; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(34px, 5vw, 46px); font-weight: 800 }
+h2 { font-size: clamp(24px, 3vw, 30px); font-weight: 800 }
+h3 { font-size: 21px; font-weight: 700 }
+p, ul, ol { margin: 0 }
+a { color: var(--odkaz) }
+img, svg { max-width: 100%; display: block }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+main:focus { outline: 0 }
+sub, sup { line-height: 0 }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px max(16px, 3vw) }
+.logo { display: flex; align-items: center; gap: 7px; font: 800 clamp(17px, 4.6vw, 24px)/1 var(--nadpis); color: var(--ink); text-decoration: none; white-space: nowrap; min-height: 44px }
+nav { display: flex; gap: 2px }
+nav a { display: flex; align-items: center; min-height: 44px; padding: 0 clamp(10px, 2.6vw, 18px); border-radius: 22px; color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap }
+nav a[aria-current] { background: var(--tlac); color: var(--natlac) }
+
+button, .tl { font: 700 17px/1.2 Figtree, sans-serif; color: var(--ink); cursor: pointer; border: 0; touch-action: manipulation }
+.tl { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 8px 24px; border-radius: 26px; background: var(--tlac); color: var(--natlac); text-decoration: none }
+.tl.modre { background: var(--blue); color: #fff }
+.tl.tiche { background: var(--soft); color: var(--ink) }
+.rada { display: flex; flex-wrap: wrap; gap: 10px }
+.nacitam { padding: 30vh 16px; text-align: center }
+.drobne { font-size: 14px; line-height: 1.45 }
+
+/* ---------- chrup ---------- */
+.usta { position: relative; max-width: 600px; margin: 0 auto }
+.usta svg { width: 100%; height: auto }
+.usta text { font: 600 24px Figtree, sans-serif; fill: #ffd2cb }
+.usta .zub { cursor: pointer }
+.usta .zub:focus-visible { outline: 0 }
+.usta .zub:focus-visible .obrys { stroke: #6f8bff; stroke-width: 14 }
+.uvnitr { position: absolute; inset: 25.5% 24% 25.5%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; color: #fffdf8; pointer-events: none; line-height: 1.3; font-size: 14px }
+.uvnitr h1 { font-size: clamp(32px, 9vw, 52px); line-height: 1 }
+.uvnitr a { pointer-events: auto }
+.uvnitr .dalsi { display: flex; flex-direction: column; align-items: center; gap: 5px }
+.uvnitr .dalsi b { font: 700 clamp(17px, 4.6vw, 25px)/1.05 var(--nadpis) }
+.uvnitr .tl { min-height: 44px; padding: 0 20px; font-size: 16px }
+.stav { padding: 4px 16px 26px; text-align: center; text-wrap: balance }
+.stav .rada { justify-content: center; margin-top: 12px }
+.predmety { background: var(--panel); padding: 28px max(16px, 3vw) 40px; display: grid; gap: 36px }
+.predmet p { margin: 2px 0 12px; font-size: 15px }
+.predmet ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px }
+.predmet li a { display: block; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.25 }
+.predmet li img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; margin-bottom: 7px; background: var(--soft) }
+.predmet li small { display: block; font-size: 14px; font-weight: 500 }
+.predmet .kaz small { color: var(--kaz); font-weight: 700 }
+.predmet .cisty small, .predmet .lesk small { color: var(--odkaz); font-weight: 700 }
+
+@media (min-width: 640px) { .predmet ol { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+@media (min-width: 1000px) {
+  .usta { max-width: none; margin: 0; grid-area: usta; align-self: center }
+  .usta text { font-size: 15px }
+  .uvnitr { font-size: 16px; inset: 29% 27% 23% }
+  .uvnitr h1 { font-size: clamp(40px, 4.4vw, 56px) }
+  .uvnitr .dalsi b { font-size: clamp(20px, 2.1vw, 26px) }
+  .domu { display: grid; grid-template: "bio usta clovek" auto "fyz usta chem" auto "stav stav stav" auto / minmax(210px, 1fr) minmax(0, 680px) minmax(210px, 1fr); gap: 14px 20px; padding: 0 max(24px, 3vw) 10px; max-width: 1360px; margin: 0 auto }
+  .predmety { display: contents }
+  .p1 { grid-area: bio } .p2 { grid-area: clovek } .p3 { grid-area: chem } .p4 { grid-area: fyz }
+  .stav { grid-area: stav }
+  .predmet p { margin-bottom: 4px }
+  .predmet ol { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .predmet li a { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 42px; font-size: 15px; line-height: 1.15; font-weight: 500 }
+  .predmet li img { width: 38px; height: 34px; aspect-ratio: auto; border-radius: 8px; margin: 0 }
+  .predmet li small { display: inline; font-size: 14px }
+  .predmet li small::before { content: "· " }
+  .predmet li .ceka { display: none }
+  .predmet li a:hover { color: var(--odkaz) }
+}
+
+/* ---------- lekce ---------- */
+.lekce > .hlava { padding: 6px max(16px, 3vw) 18px; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px }
+.hlava .tl { min-height: 44px; font-size: 16px; padding: 6px 18px }
+.lekce .hlava p { font-weight: 600; font-size: 16px }
+.telo { background: var(--panel) }
+.telo > * { max-width: 640px; margin: 0 auto; padding: 0 16px }
+.telo { padding-bottom: 44px }
+.uvodem, .shrnuti, .shrnuti > div, .kap, .vedle, .pod { display: grid; gap: 22px; align-content: start }
+.kapitoly { list-style: none; padding: 0; margin-top: 4px }
+.uvodem .uvod { margin-bottom: 26px }
+.kapitoly li + li { border-top: 2px solid var(--line) }
+.kapitoly button { width: 100%; min-height: 48px; padding: 8px 0; background: none; text-align: left; font-weight: 600; color: var(--odkaz) }
+.telo > .kap { padding-top: 52px }
+.telo > .shrnuti { padding-top: 56px }
+.kap:focus { outline: 0 }
+.vedle:empty { display: none }
+.txt { display: grid; gap: 14px }
+.txt h2 { margin-bottom: 2px }
+.pod .tl { min-height: 44px; font-size: 16px; padding: 6px 18px }
+.priklad { border: 3px solid var(--line); border-radius: 20px; padding: 15px 17px; display: grid; gap: 6px }
+.priklad summary { min-height: 44px; display: flex; align-items: center; color: var(--odkaz) }
+.priklad summary::after { content: ""; width: 9px; height: 9px; margin: -4px 0 0 10px; border: solid; border-width: 0 3px 3px 0; transform: rotate(45deg) }
+.priklad details[open] summary::after { margin-top: 5px; transform: rotate(225deg) }
+.priklad ol { padding-left: 22px; display: grid; gap: 6px }
+.vysledekp { margin-top: 10px; font: 700 19px/1.3 var(--nadpis) }
+summary { cursor: pointer; font-weight: 700 }
+summary::-webkit-details-marker { display: none }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.35 }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; font-weight: 500; hyphens: auto; overflow-wrap: break-word }
+tbody th { font-weight: 700 }
+thead th { font-weight: 700; padding-top: 0 }
+tbody tr { border-top: 2px solid var(--line) }
+th:last-child, td:last-child { padding-right: 0 }
+.vic summary { min-height: 48px; display: inline-flex; align-items: center; padding: 6px 20px; border-radius: 24px; background: var(--soft) }
+.misto .vic { margin-top: 10px }
+.rozbor { display: grid; gap: 14px; margin-top: 14px }
+.rozbor img { width: 100%; height: auto; max-height: 420px; object-fit: contain; border-radius: 18px }
+@media (min-width: 673px) { .telo { padding-top: 28px } }
+@media (min-width: 960px) {
+  .telo { padding: 34px 0 60px }
+  .telo > * { max-width: 1240px; padding: 0 max(24px, 3vw) }
+  .telo > .kap, .telo > .shrnuti { padding-top: 76px }
+  .uvodem, .shrnuti { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px }
+  .kap { grid-template: "txt vedle" auto "pod vedle" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 22px 44px }
+  .txt { grid-area: txt } .vedle { grid-area: vedle } .pod { grid-area: pod }
+}
+.uvod { font-size: 19px; line-height: 1.45 }
+.fakta { padding: 0; list-style: none; display: grid; gap: 12px; margin-top: 14px }
+.fakta li { padding-left: 26px; position: relative }
+.fakta li::before { content: ""; position: absolute; left: 0; top: .3em; width: 13px; height: 15px; background: var(--blue); clip-path: path("M6.5 2.5C4.5.5.5.5.5 4.2c0 2.8 1.4 3.2 1.9 6C2.9 12.600 3 15 4.200 15c1.300 0 .9-4.300 2.300-4.300S7.500 15 8.800 15c1.200 0 1.300-2.400 1.800-4.800.5-2.800 1.900-3.200 1.900-6C12.500.5 8.500.5 6.500 2.500Z") }
+.pozor { background: var(--soft); border-radius: 22px; padding: 20px }
+.pozor .fakta li::before { background: var(--kaz) }
+.ordinace { display: grid; gap: 6px }
+
+figure { margin: 0 }
+@media (max-width: 672px) {
+  .uvodem > :first-child { margin: 0 -16px }
+  .uvodem .ram, .uvodem .ram img { border-radius: 0 }
+  .uvodem :is(.stitky, .vyklad) { margin-inline: 16px }
+  .uvodem figcaption { padding: 0 16px }
+}
+.ram { position: relative; border-radius: 20px; overflow: hidden }
+.ram img { width: 100%; height: auto; border-radius: 20px }
+@media (min-width: 960px) {
+  .ram.vysoky { width: fit-content }
+  .ram.vysoky img { max-height: 620px; width: auto }
+}
+.platno { position: relative }
+.bod { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; background: none; border-radius: 50% }
+.bod::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: #fffdf8; border: 4px solid #4a0d24; box-shadow: 0 0 0 2px #fffdf8 }
+.bod[aria-pressed=true]::before { background: #fff; border-color: #2b50ff; inset: 9px; box-shadow: 0 0 0 3px #fffdf8 }
+.stitky { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.stitky button { min-height: 44px; padding: 6px 15px; border-radius: 22px; background: var(--soft); font-weight: 600; font-size: 16px }
+.stitky button[aria-pressed=true] { background: var(--blue); color: #fff }
+.vyklad { background: var(--blue); color: #fff; border-radius: 20px; padding: 15px 18px; margin-top: 12px; min-height: 86px }
+.vyklad h3 { margin-bottom: 3px }
+figcaption { margin-top: 10px; display: grid; gap: 2px }
+figcaption .drobne { opacity: .85 }
+
+/* ---------- kresby ---------- */
+.kresba { background: var(--bg); border-radius: 22px; padding: 18px; display: grid; gap: 14px }
+.kresba svg { width: 100%; height: auto }
+.kresba svg text { font-family: Figtree, sans-serif; font-weight: 600; fill: var(--ink); font-size: 15px }
+.kresba .vysl { font: 700 20px/1.25 var(--nadpis) }
+.kresba .vysl + p { font-size: 16px }
+.kresba label { display: grid; gap: 2px; font-weight: 600; font-size: 16px }
+.kresba output { font-variant-numeric: tabular-nums }
+.volby { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 600; font-size: 16px }
+.volby > span { flex: 1 0 100% }
+.volby button { min-width: 50px; min-height: 44px; border-radius: 14px; background: var(--panel); font-size: 18px }
+.volby button[aria-pressed=true] { background: var(--blue); color: #fff }
+input[type=range] { width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer }
+input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--draha) }
+input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: var(--draha) }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: var(--blue); border: 4px solid #fffdf8 }
+input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--blue); border: 4px solid #fffdf8 }
+
+/* ---------- otázky ---------- */
+.kviz { background: var(--panel); min-height: calc(100vh - 64px); padding: 20px 16px 44px }
+.kviz > div { max-width: 720px; margin: 0 auto; display: grid; gap: 18px }
+.prubeh { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums }
+.prubeh i { flex: 1; height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden }
+.prubeh i b { display: block; height: 100%; background: var(--blue); border-radius: 6px }
+.kviz .zadani { font: 700 clamp(21px, 3vw, 27px)/1.25 var(--nadpis); text-wrap: pretty }
+.odpovedi { display: grid; gap: 10px }
+.odpovedi button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; min-height: 58px; padding: 10px 16px; border: 3px solid var(--line); border-radius: 18px; background: none; font: 600 17px/1.3 Figtree, sans-serif }
+.odpovedi button > b { font: 800 20px/1 var(--nadpis) }
+.odpovedi button[aria-pressed=true], .odpovedi .dobre { background: var(--blue); border-color: var(--blue); color: #fff; opacity: 1 }
+.odpovedi .spatne { background: var(--kazbg); border-color: var(--kaz); color: var(--kaz) }
+.odpovedi button:disabled { cursor: default; color: inherit }
+.odpovedi .dobre:disabled { color: #fff }
+.odpovedi .spatne:disabled { color: var(--kaz) }
+.odpovedi small { display: block; font-weight: 500; font-size: 14px }
+.verdikt { background: var(--soft); border-radius: 20px; padding: 16px 18px }
+.verdikt h3 { margin-bottom: 4px }
+.velkefoto { width: 100%; max-height: 46vh; object-fit: contain; border-radius: 18px; background: #2a0614 }
+.vysledek { display: flex; align-items: center; gap: 20px }
+.vysledek svg { flex: none; width: 104px }
+.chyby { list-style: none; padding: 0; display: grid; gap: 16px }
+.chyby > li { border-top: 2px solid var(--line); padding-top: 14px; display: grid; gap: 4px }
+.cisla { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px }
+.cisla button { min-height: 44px; border-radius: 12px; background: var(--soft); font-size: 16px; font-variant-numeric: tabular-nums }
+.cisla .ma { background: var(--tlac); color: var(--natlac) }
+.cisla [aria-current] { outline: 3px solid var(--blue); outline-offset: 1px }
+.konec { justify-content: space-between }
+.dotaz { background: var(--soft); border-radius: 20px; padding: 18px; display: grid; gap: 12px }
+
+/* ---------- test a fakulta ---------- */
+.pas { padding: 8px max(16px, 3vw) 30px; max-width: 1240px; margin: 0 auto; display: grid; gap: 14px }
+.pas > p { max-width: 62ch }
+.bily { background: var(--panel) }
+.bily > div { max-width: 1240px; margin: 0 auto; padding: 32px max(16px, 3vw) 56px; display: grid; gap: 40px }
+.druhy { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) }
+.druhy > div { background: var(--soft); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start }
+.druhy .tl { margin-top: auto }
+.druhy img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px }
+.casy { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px }
+.casy legend { padding: 0 0 6px; font-weight: 600; font-size: 16px }
+.casy label { position: relative }
+.casy input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.casy span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--panel); font-weight: 600; font-size: 16px }
+.casy input:checked + span { background: var(--blue); color: #fff }
+.casy input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px }
+.pruhy { display: grid; gap: 12px }
+.pruhy div { display: grid; gap: 4px }
+.pruhy p { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 16px }
+.pruhy i { height: 18px; border-radius: 9px; background: var(--soft); overflow: hidden; position: relative; display: block }
+.pruhy i b { display: block; height: 100%; background: var(--blue); border-radius: 9px }
+.pruhy i u { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--ink) }
+.skladba { display: flex; height: 76px; border-radius: 20px; overflow: hidden; font: 800 24px/1 var(--nadpis) }
+.skladba span { flex: 30; display: grid; align-content: center; padding-left: clamp(8px, 2vw, 18px); color: #fff; background: var(--blue) }
+.skladba span:nth-child(2) { background: #c93d56 } .skladba span:nth-child(3) { background: #4a0d24; box-shadow: inset 0 0 0 2px var(--line) }
+.skladba span:last-child { flex: 10; background: var(--soft); color: var(--ink) }
+.skladba small { font: 600 14px/1.3 Figtree, sans-serif }
+.terminy { list-style: none; padding: 0; display: grid; gap: 0 }
+.terminy li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 2px solid var(--line) }
+.terminy b { font: 800 19px/1.3 var(--nadpis) }
+.terminy .bylo { opacity: .62 }
+.terminy .ted { background: var(--blue); color: #fff; border-radius: 16px; padding: 14px; border: 0; margin: 4px 0 }
+.terminy .ted + li { border: 0 }
+.dvoje { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) }
+.cislice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px }
+.cislice b { display: block; font: 800 clamp(34px, 5vw, 48px)/1 var(--nadpis) }
+.zdroje { display: grid; gap: 6px; font-size: 15px; padding-left: 18px; overflow-wrap: anywhere }
+@media (min-width: 900px) {
+  .dvoje { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .cislice { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .dvoje .cislice { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cistim { animation: cisti .7s ease-out }
+  @keyframes cisti { 0% { transform: scale(.8) rotate(-8deg) } 55% { transform: scale(1.1) rotate(5deg) } 100% { transform: none } }
+}
+
+.zaloha { display: grid; gap: 12px; max-width: 640px; margin: 40px auto 0; padding: 0 16px 40px }
+.zaloha p:empty { display: none }
