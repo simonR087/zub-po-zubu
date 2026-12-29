@@ -1,5 +1,6 @@
 // Další kresby k výkladu. Tři způsoby ovládání: posuvníky (z kresby.js), kroky (Zpět a Dál) a volby (tlačítka).
-{
+// vlastní funkce, ne jen blok { }: se samotným blokem appka v Safari 16 spadla
+(function () {
 const { cz, T, sipka, posuvniky, pevne, INK, BILA, CERV, MODRA, VODA } = KRESBY.pomucky, K = KRESBY;
 const STRED = 'text-anchor="middle"', TMAVA = '#4a0d24', ZLUTA = '#ffd23f', TELO = '#ffd2cb';
 const kostra = (nadpis, vb, dole) => `<h3>${nadpis}</h3><svg viewBox="0 0 ${vb}" role="img" aria-label="${nadpis}"></svg><div aria-live="polite"><p class="vysl"></p><p></p></div>${dole}`;
@@ -239,4 +240,4 @@ K.lom = el => posuvniky(el, 'Světlo z vody do vzduchu', '360 240', [['u', 'Úhe
   const s = `<rect x="0" y="116" width="360" height="124" fill="${VODA}"/><path d="M0 116H360" stroke="${INK}" stroke-width="3"/><path d="M180 10V112" stroke="${INK}" stroke-width="2" stroke-dasharray="6 6"/><path d="M180 120V232" stroke="${TMAVA}" stroke-width="2" stroke-dasharray="6 6"/>` + sipka(...zdroj, ...o, CERV, 6) + (uplny ? sipka(...o, o[0] + d * Math.sin(r), o[1] + d * Math.cos(r), CERV, 6) : sipka(...o, o[0] + d * Math.sin(b), o[1] - d * Math.cos(b), CERV, 6) + (u ? `<path d="M180 116L${o[0] + d * Math.sin(r)} ${o[1] + d * Math.cos(r)}" stroke="${CERV}" stroke-width="2.500" opacity=".5"/>` : '')) + T(10, 30, 'vzduch, n = 1') + `<text x="350" y="228" text-anchor="end" style="fill:${TMAVA}">voda, n = 1,33</text>`;
   return [s, uplny ? 'Úplný odraz, ven neprojde nic' : `Vystupuje pod úhlem ${cz(b * 180 / Math.PI, 0)}°`, uplny ? 'Úhel je nad mezí 49°. Podle Snellova zákona by sinus musel být větší než 1, a to nejde.' : u ? `1,33 · sin ${u}° = 1 · sin β. Světlo jde do řidšího prostředí, láme se <b>od kolmice</b>. Malá část se vždy odrazí zpět.` : 'Kolmý paprsek se neláme, jen změní rychlost.'];
 });
-}
+})();

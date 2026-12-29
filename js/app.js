@@ -1,11 +1,12 @@
-{
+// vlastní funkce, ne jen blok { }: se samotným blokem appka v Safari 16 spadla
+(function () {
 const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)];
 const obsah = $('#obsah');
 const PREDMETY = { 1: 'Biologie', 2: 'Člověk', 3: 'Chemie', 4: 'Fyzika' };
 const PORADI = [1, 2, 3, 4].flatMap(q => [1, 2, 3, 4, 5, 6, 7, 8].map(i => q * 10 + i));
 const ZKOUSKA = new Date(2027, 5, 17);
 const PISMENA = 'abcd';
-let docasne = 0;                                   // interval stopek
+var docasne = 0;                                   // interval stopek
 
 // ---------- pomůcky ----------
 // pevné mezery po jednopísmenných předložkách a mezi číslem a jednotkou
@@ -300,4 +301,4 @@ addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if 
 Pokrok.zmena = () => { if ($('.domu')) chrup(); else if ($('.druhy')) testy(); };   // rozdělanou lekci ani test nepřekreslujeme
 
 ukaz();
-}
+})();
