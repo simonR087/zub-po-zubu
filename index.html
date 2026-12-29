@@ -15,8 +15,21 @@
   <a class="logo" href="#chrup"><svg width="26" height="30" viewBox="0 0 28 32" aria-hidden="true"><path d="M14 5C10 1 2 1 2 9c0 6 3 7 4 13 1 5 1 8 3 8 3 0 2-9 5-9s2 9 5 9c2 0 2-3 3-8 1-6 4-7 4-13 0-8-8-8-12-4Z" fill="#fffdf8" stroke="#4a0d24" stroke-width="2"/></svg>Zub po zubu</a>
   <nav aria-label="Hlavní"><a href="#chrup">Chrup</a><a href="#test">Test</a><a href="#fakulta">1. LF</a></nav>
 </header>
-<main id="obsah" tabindex="-1"><p class="nacitam">Otevírám ústa…</p></main>
-<script>window.LEKCE = {};</script>
+<main id="obsah" tabindex="-1"><p class="nacitam">Otevírám ústa…</p><noscript><p>Aplikace potřebuje zapnutý JavaScript.</p></noscript></main>
+<script>
+window.LEKCE = {};
+// starší iPhony (před iOS 15.4) neznají .at()
+if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { configurable: true, writable: true, value: function (i) { i = Math.trunc(i) || 0; return this[i < 0 ? this.length + i : i]; } });
+// když se aplikace nespustí, ať je vidět proč
+var chyby = [];
+addEventListener('error', function (e) { var t = e.target; chyby.push(t && t.src ? 'nenačetl se ' + t.src.split('/').pop() : e.message || 'neznámá chyba'); }, true);
+addEventListener('load', function () {
+  setTimeout(function () {
+    var p = document.querySelector('.nacitam');
+    if (p) p.textContent = 'Aplikaci se nepodařilo spustit. Zkus stránku načíst znovu, nebo ji otevřít přímo v Safari či Chromu a aktualizovat telefon. Podrobnosti: ' + (chyby[0] || 'neznámá chyba') + ' | ' + navigator.userAgent;
+  }, 500);
+});
+</script>
 <script src="js/data-biologie.js"></script>
 <script src="js/data-clovek.js"></script>
 <script src="js/data-chemie.js"></script>
